@@ -42,7 +42,7 @@
 
 | Action | Command |
 |---|---|
-| **Via skills.sh (recommended)** | `npx skills add Vsad-Laboratories/dispection-skill` |
+| **Via skills.sh (recommended)** | `npx skills add Vsad-Laboratories/dispection --skill dispection` |
 | **Install from Source** | `git clone https://github.com/Vsad-Laboratories/dispection/` (in your preferred directory)|
 | **Verify** | `bash Dispection/dispection/scripts/verify` → *all 27 checks pass* |
 
