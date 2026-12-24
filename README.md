@@ -1,5 +1,9 @@
 # 🧭 Dispection
 
+> *Mega‑coherent, elastic, production‑ready AI development skill.*
+
+---
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Version: 2.0.0](https://img.shields.io/badge/version-2.0.0-brightgreen.svg)](SKILL.md)
 [![Platform: Cross‑platform](https://img.shields.io/badge/platform-cross--platform-brightgreen.svg)]
@@ -32,26 +36,17 @@
 
 > **Result:** token‑efficient responses (~80‑110 tokens vs 150‑180+ without the skill).
 
-```mermaid
-flowchart TD
-    User Request -->|1| Keyword & Pattern Matching --> Identify field + subfield
-    Identify field -->|2| Field Branch --> Consult .md guide (auto‑discovered)
-    Consult guide -->|3| Agent Silently --> code_guidelines.md + token_optimization.md
-    Agent -->|4| 7‑Step Workflow --> Understand → Identify Field → Plan → Implement → Verify → Inspect → Summarize
-    Workflow -->|5| Output --> Minimal, verified code + outcomes report
-```
-
 ---
 
 ## 🚀 Install (under 30 seconds)
 
 | Action | Command |
 |---|---|
-| **Via skills.sh (recommended)** | `npx skills add VSad-Laboratories/dispection-skill` |
-| **Manual copy** | `cp -r /path/to/dispection /home/USER/Skills/skills/dispection` (replace PATH/USER as needed) |
-| **Verify** | `bash /home/vsad/Dev/Dispection/dispection/scripts/verify` → *all 27 checks pass* |
+| **Via skills.sh (recommended)** | `npx skills add Vsad-Laboratories/dispection-skill` |
+| **Install from Source** | `git clone https://github.com/Vsad-Laboratories/dispection/` (in your preferred directory)|
+| **Verify** | `bash Dispection/dispection/scripts/verify` → *all 27 checks pass* |
 
-> **Tip:** After install, ask the agent any development task – e.g., “Fix the null pointer exception in src/utils.ts when file is empty” or “Add a dark mode toggle to the header component”.
+> **Tip:** After install, ask the agent any development task with skill mentioned in prompt – e.g., “Fix the null pointer exception in src/utils.ts when file is empty” or “Add a dark mode toggle to the header component”.
 
 ---
 
@@ -72,6 +67,7 @@ flowchart TD
 
 The skill auto‑identifies the domain and branches guidance accordingly – no need to specify the field each time.
 
+> **Note:** This is example prompts, you can send any type of prompt to agent. Make sure to mention skill in your prompt for preventing any other skills to interrupt the agent's skill selection, or agent working without any skill.
 ---
 
 ## 🧩 Extend the guides
@@ -115,53 +111,56 @@ bash /path/to/dispection/dispection/scripts/verify
 
 ## 📂 Project layout
 
-```
+<details>
+<summary>Show Dispection project structure</summary>
+
+<pre>
 dispection/
 ├── LICENSE                # MIT license — see root
-├── SKILL.md               # Core elastic workflow + field system (YAML frontmatter + 7‑step workflow)
+├── SKILL.md               # Core elastic workflow + field system
 ├── skills.json            # Skill metadata for skills.sh registry
 │
-├── agent/                 # Agent guide centre (consulted silently)
-│   ├── code_guidelines.md # 10+ categories of code writing patterns
-│   ├── command_interpretation.md  # Elastic field branching logic
-│   └── token_optimization.md  # Reusable scripts & token efficiency
+├── agent/                 # Agent guide centre
+│   ├── code_guidelines.md
+│   ├── command_interpretation.md
+│   └── token_optimization.md
 │
-├── fields/                # Elastic domain‑system (auto‑discovered .md files)
-│   ├── cybersec/          # Cybersecurity domain
-│   │   ├── attack/        # Offensive (educational only, strict ethical boundaries)
+├── fields/                # Elastic domain system
+│   ├── cybersec/
+│   │   ├── attack/
 │   │   │   ├── keylogger.md
 │   │   │   └── reconnaissance.md
-│   │   └── defend/        # Defensive security
+│   │   └── defend/
 │   │       ├── application_security.md
 │   │       └── network_security.md
-│   └── evergreen/         # Common user‑request domains (always relevant)
+│   └── evergreen/
 │       ├── improve-project.md
 │       ├── optimize-performance.md
 │       ├── add-tests.md
 │       ├── quick-wins.md
 │       └── secure-project.md
 │
-├── scripts/               # Reusable agent modules (import, don’t rewrite)
+├── scripts/
 │   ├── python/
-│   │   ├── parse_args.py       # Argument parsing boilerplate
-│   │   ├── file_utils.py       # File I/O operations (safe_read, safe_write, etc.)
-│   │   └── validators.py       # Input validation (email, URL, integer, etc.)
-│   └── README.md            # Script usage documentation
+│   │   ├── parse_args.py
+│   │   ├── file_utils.py
+│   │   └── validators.py
+│   └── README.md
 │
-└── scripts/verify          # 27‑check verification script
-```
+└── scripts/verify           # 27-check verification script
+</pre>
 
-*(`LICENSE` and `README.md` live at the repository root, alongside `dispection/`.)*
+</details>
+
 
 ---
 
 ## 📜 License
 
-[MIT](LICENSE). See the `LICENSE` file at the repository root for full terms.
+[MIT](LICENSE).
 
 *Dispection v2.0 — Mega‑coherent, elastic, production‑ready AI development skill.*  
-*Copyright (c) 2026 Vsad‑Laboratories. MIT licensed.*  
-*GitHub: https://github.com/Vsad-Laboratories/Dispection*
+*Copyright (c) 2026 Vsad‑Laboratories. MIT licensed.*
 
 ---
 
