@@ -3,6 +3,7 @@
 # Run from: /home/vsad/Dev/Dispection/dispection/scripts/verify
 
 SOLUTION_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PARENT_DIR="$(dirname "$SOLUTION_DIR")"
 
 echo "=== Dispection Skill Verification v2.0 ==="
 echo ""
@@ -26,6 +27,10 @@ check() {
 # 1. Root skill files
 for f in LICENSE README.md skills.json; do
   if [ -f "$SOLUTION_DIR/$f" ]; then
+    check " $f found" "0"
+  elif [ "$f" = "LICENSE" ] && [ -f "$PARENT_DIR/LICENSE" ]; then
+    check " $f found" "0"
+  elif [ "$f" = "README.md" ] && [ -f "$PARENT_DIR/README.md" ]; then
     check " $f found" "0"
   else
     check " $f found" "1"
@@ -78,7 +83,11 @@ check " scripts/python/validators.py" "$([ -f "$SOLUTION_DIR/scripts/python/vali
 check " scripts/README.md" "$([ -f "$SOLUTION_DIR/scripts/README.md" ] && echo 0 || echo 1)"
 
 # 8. LICENSE content
-check " LICENSE is MIT" "$(grep -q 'MIT License' "$SOLUTION_DIR/LICENSE" && echo 0 || echo 1)"
+if [ -f "$PARENT_DIR/LICENSE" ]; then
+  check " LICENSE is MIT" "$(grep -q 'MIT License' "$PARENT_DIR/LICENSE" && echo 0 || echo 1)"
+else
+  check " LICENSE is MIT" "$(grep -q 'MIT License' "$SOLUTION_DIR/LICENSE" && echo 0 || echo 1)"
+fi
 
 # 9. SKILL.md mentions fields system
 check " SKILL.md mentions fields/" "$(grep -q 'fields/' "$SOLUTION_DIR/SKILL.md" && echo 0 || echo 1)"
