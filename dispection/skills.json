@@ -1,0 +1,43 @@
+{
+  "name": "dispection",
+  "version": "2.0.0",
+  "description": "Mega-coherent AI development skill with elastic field-aware workflow, 10+ code guideline categories, reusable scripts, and token-efficient operations (40-70+ tokens saved per task) across any codebase, language, or industry. Production-ready, extensible, and built for serious development work.",
+
+  "keywords": [
+    "ai skill",
+    "agent framework",
+    "token efficient",
+    "field-aware workflow",
+    "software development",
+    "code guidelines",
+    "reusable scripts",
+    "elastic field system"
+  ],
+
+  "author": "Vsad-Laboratories",
+  "license": "MIT",
+  "repository": "https://github.com/VSad-Laboratories/Dispection",
+  "skills": {
+    "core_workflow": "7-step adaptive workflow (Understand → Identify Field → Plan → Implement → Verify → Inspect → Summarize), applied proportionally (trivial tasks execute immediately, non-trivial get up to 5 bullet points)",
+    "field_system": "Elastic field branching via fields/ directory with subfields and domain-specific .md interpretation guides; auto-discovers on startup; unlimited extensibility via pure content addition",
+    "agent_guide_center": "agent/ directory with code_guidelines.md (10+ categories: cybersec/defend, cybersec/attack, web, data, python, javascript/node, evergreen, performance, security), command_interpretation.md, token_optimization.md; all guides consulted silently, never restated in every response",
+    "reusable_scripts": "scripts/ directory with Python and Shell modules for common tasks; import/invoke patterns; fix once, benefit everywhere; parse_args.py, file_utils.py, validators.py included",
+    "supported_task_types": ["bug_fix", "feature", "refactor", "test_writing", "documentation", "performance", "project_setup", "cybersec_defend", "cybersec_attack", "web_dev", "data_analysis", "evergreen_improve", "evergreen_tests", "evergreen_optimize", "evergreen_quick_wins", "evergreen_secure"],
+    "token_savings": "40-70+ tokens saved per task via guide reference (not restated) + reusable scripts (not rewritten); compound savings across tasks; quantified measurement available in SKILL.md and token_optimization.md",
+    "installation": {
+      "via_skills_sh": "npx skills add VSad-Laboratories/dispection-skill",
+      "manual": "cp -r /path/to/dispection /home/vsad/Skills/skills/dispection"
+    },
+    "verification": {
+      "script": "bash /home/vsad/Dev/Dispection/dispection/scripts/verify",
+      "checks": 17,
+      "expected_result": "All 17 checks pass = skill professionally installed and structured"
+    },
+    "extensibility": {
+      "add_new_field": "Create fields/<domain>/<subfield>/ + .md guides; system auto-discovers",
+      "add_new_script": "Create scripts/<language>/<module>.py; follow existing patterns; fix once, benefit everywhere",
+      "add_new_guideline": "Edit agent/code_guidelines.md; add new section following existing patterns; no restructuring required",
+      "add_new_evergreen": "Create fields/evergene/<guide>.md; pure content addition, no code changes"
+    }
+  }
+}

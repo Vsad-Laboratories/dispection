@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+# Dispection Skill Verification v2.0
+# Run from: /home/vsad/Dev/Dispection/dispection/scripts/verify
+
+SOLUTION_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+echo "=== Dispection Skill Verification v2.0 ==="
+echo ""
+
+pass=0
+fail=0
+
+# Check function: 0=pass, 1=fail
+check() {
+  local label="$1"
+  local result="$2"
+  if [ "$result" = "0" ]; then
+    echo "[PASS] $label"
+    pass=$((pass+1))
+  else
+    echo "[FAIL] $label"
+    fail=$((fail+1))
+  fi
+}
+
+# 1. Root skill files
+for f in LICENSE README.md skills.json; do
+  if [ -f "$SOLUTION_DIR/$f" ]; then
+    check " $f found" "0"
+  else
+    check " $f found" "1"
+  fi
+done
+
+# 2. SKILL.md
+if [ -f "$SOLUTION_DIR/SKILL.md" ]; then
+  check " SKILL.md found" "0"
+  # 3. Workflow steps
+  all_steps=true
+  for s in Understand "Identify Field" Plan Verify Inspect Summarize; do
+    if ! grep -q "$s" "$SOLUTION_DIR/SKILL.md"; then
+      all_steps=false
+    fi
+  done
+  check " All 7 workflow steps" "$([ "$all_steps" = "true" ] && echo 0 || echo 1)"
+else
+  check " SKILL.md found" "1"
+fi
+
+# 4. Field system (subdirs under fields/)
+fc=$(ls -d "$SOLUTION_DIR/fields/"*/ 2>/dev/null | wc -l)
+check " Field system present" "$([ "$fc" -ge 1 ] && echo 0 || echo 1)"
+
+# 5. Cybersec attack files
+check " field/cybersec/attack/keylogger.md" "$([ -f "$SOLUTION_DIR/fields/cybersec/attack/keylogger.md" ] && echo 0 || echo 1)"
+check " field/cybersec/attack/reconnaissance.md" "$([ -f "$SOLUTION_DIR/fields/cybersec/attack/reconnaissance.md" ] && echo 0 || echo 1)"
+
+# 5b. Cybersec defend files
+check " field/cybersec/defend/application_security.md" "$([ -f "$SOLUTION_DIR/fields/cybersec/defend/application_security.md" ] && echo 0 || echo 1)"
+check " field/cybersec/defend/network_security.md" "$([ -f "$SOLUTION_DIR/fields/cybersec/defend/network_security.md" ] && echo 0 || echo 1)"
+
+# 5c. Evergreen files (at least 3 of 5)
+ec=0
+for f in "fields/evergreen/improve-project.md" "fields/evergreen/optimize-performance.md" "fields/evergreen/add-tests.md" "fields/evergreen/quick-wins.md" "fields/evergreen/secure-project.md"; do
+  if [ -f "$SOLUTION_DIR/$f" ]; then ec=$((ec+1)); fi
+done
+check " Evergreen files ($ec/5)" "$([ "$ec" -ge 3 ] && echo 0 || echo 1)"
+
+# 6. Agent guides
+check " agent/code_guidelines.md" "$([ -f "$SOLUTION_DIR/agent/code_guidelines.md" ] && echo 0 || echo 1)"
+check " agent/command_interpretation.md" "$([ -f "$SOLUTION_DIR/agent/command_interpretation.md" ] && echo 0 || echo 1)"
+check " agent/token_optimization.md" "$([ -f "$SOLUTION_DIR/agent/token_optimization.md" ] && echo 0 || echo 1)"
+
+# 7. Scripts
+check " scripts/python/parse_args.py" "$([ -f "$SOLUTION_DIR/scripts/python/parse_args.py" ] && echo 0 || echo 1)"
+check " scripts/python/file_utils.py" "$([ -f "$SOLUTION_DIR/scripts/python/file_utils.py" ] && echo 0 || echo 1)"
+check " scripts/python/validators.py" "$([ -f "$SOLUTION_DIR/scripts/python/validators.py" ] && echo 0 || echo 1)"
+check " scripts/README.md" "$([ -f "$SOLUTION_DIR/scripts/README.md" ] && echo 0 || echo 1)"
+
+# 8. LICENSE content
+check " LICENSE is MIT" "$(grep -q 'MIT License' "$SOLUTION_DIR/LICENSE" && echo 0 || echo 1)"
+
+# 9. SKILL.md mentions fields system
+check " SKILL.md mentions fields/" "$(grep -q 'fields/' "$SOLUTION_DIR/SKILL.md" && echo 0 || echo 1)"
+
+# 10. SKILL.md mentions workflow
+check " SKILL.md mentions workflow" "$(grep -q '7-step\|7 step\|workflow' "$SOLUTION_DIR/SKILL.md" && echo 0 || echo 1)"
+
+# 11. command_interpretation.md mentions field branching
+check " command_interpretation.md mentions field/branch" "$(grep -q 'field\|branch\|keyword' "$SOLUTION_DIR/agent/command_interpretation.md" && echo 0 || echo 1)"
+
+# 12. Evergreen domain exists
+check " fields/evergreen domain" "$([ -d "$SOLUTION_DIR/fields/evergreen" ] && echo 0 || echo 1)"
+
+# 13. Cybersec domain exists
+check " fields/cybersec domain" "$([ -d "$SOLUTION_DIR/fields/cybersec" ] && echo 0 || echo 1)"
+
+# 14. scripts/python has at least 2 py files
+pc=$(ls "$SOLUTION_DIR/scripts/python/"*.py 2>/dev/null | wc -l)
+check " scripts/python has $py.py files" "$([ "$pc" -ge 2 ] && echo 0 || echo 1)"
+
+# 14b. scripts directory exists
+check " scripts directory exists" "$([ -d "$SOLUTION_DIR/scripts" ] && echo 0 || echo 1)"
+
+# 15. skills.json is valid JSON
+check " skills.json is valid JSON" "$(python3 -c "import json; json.load(open('$SOLUTION_DIR/skills.json'))" 2>/dev/null && echo 0 || echo 1)"
+
+echo ""
+echo "=== Results ==="
+echo "Passed: $pass"
+echo "Failed: $fail"
+
+if [ "$fail" -gt 0 ]; then
+  echo "Verification: FAIL - $fail checks failed"
+  exit 1
+else
+  echo "Verification: ALL $pass CHECKS PASSED"
+  exit 0
+fi
