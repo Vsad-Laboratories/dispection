@@ -36,7 +36,7 @@
 | Action | Command |
 |---|---|
 | **Via skills.sh (recommended)** | `npx skills add VSad-Laboratories/dispection-skill` |
-| **Manual copy** | `cp -r /home/vsad/Dev/Dispection/dispection /home/vsad/Skills/skills/dispection` |
+| **Manual copy** | `cp -r /path/to/dispection /home/USER/Skills/skills/dispection` (replace PATH/USER as needed) |
 | **Verify** | `bash /home/vsad/Dev/Dispection/dispection/scripts/verify` → *all 27 checks pass* |
 
 > **Tip:** After install, ask the agent any development task — e.g., “Fix the null pointer exception in src/utils.ts when file is empty” or “Add a dark mode toggle to the header component”.
